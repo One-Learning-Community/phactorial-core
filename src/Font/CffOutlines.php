@@ -586,7 +586,7 @@ final class CffOutlines
                 $ys[] = $cy;
             }
         }
-        if ($xs === [] || $ys === []) {
+        if ($xs === []) { // $ys fills in step with $xs
             return [0, 0, 0, 0];
         }
 
