@@ -291,12 +291,12 @@ final class UnderOver extends Node
         }
         // Stretchy parts stretch to the widest child that does not stretch.
         $overAnchor = 0.0;
-        $overChar = $overOp?->drawnChar();
+        $overChar = $overOp === null ? '' : $overOp->drawnChar();
         if ($overOp !== null && $overKind === 'accent') {
-            $overChar = self::combiningForm($c, $overOp, $widest) ?? $overOp->drawnChar();
+            $overChar = self::combiningForm($c, $overOp, $widest) ?? $overChar;
         }
         if ($overOp !== null && ($overKind === 'accent' || $overKind === 'stretch')) {
-            [$overBox, $overAnchor] = self::stretched($c, $overChar ?? $overOp->drawnChar(), $overOp->stretchy === false ? 0.0 : $widest);
+            [$overBox, $overAnchor] = self::stretched($c, $overChar, $overOp->stretchy === false ? 0.0 : $widest);
             $overBox = self::tinted($overBox, $this->over);
         } elseif ($overKind === 'accent' && $overBox !== null) {
             $overAnchor = $overBox->width / 2;
@@ -321,7 +321,7 @@ final class UnderOver extends Node
             $up = match (true) {
                 // A combining mark's ink already sits above x-height, so the font's accentBaseHeight rule raises it just enough.
                 // A spacing mark with a covered combining form (^, ˆ, ¨, an arrow) is drawn as that form and follows the same rule.
-                $overKind === 'accent' && ($overOp !== null ? self::isCombining($overChar ?? '') : self::operatorOf($this->over) === null) => $baseBox->ascent - min($baseBox->ascent, $c->k('accentBaseHeight')),
+                $overKind === 'accent' && ($overOp !== null ? self::isCombining($overChar) : self::operatorOf($this->over) === null) => $baseBox->ascent - min($baseBox->ascent, $c->k('accentBaseHeight')),
                 // Anything else (a name such as .., a mark with no combining form) goes by its real ink: the bottom clears the
                 // base top by the gap an overbar leaves.
                 $overKind === 'accent' => $baseBox->ascent + $c->k('overbarVerticalGap') - self::inkBottom($c, $overBox),

@@ -7,7 +7,7 @@
 
 **Equations made simple.**
 
-[![phactorial/phactorial](https://img.shields.io/packagist/v/phactorial/phactorial?label=phactorial/phactorial)](https://packagist.org/packages/phactorial/phactorial) [![core](https://github.com/One-Learning-Community/phactorial/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/One-Learning-Community/phactorial/actions/workflows/core.yml)
+[![phactorial/phactorial](https://img.shields.io/packagist/v/phactorial/phactorial?label=phactorial/phactorial)](https://packagist.org/packages/phactorial/phactorial) [![PHP 8.4, 8.5, 8.6](https://img.shields.io/badge/php-8.4%20%7C%208.5%20%7C%208.6-777bb4)](https://github.com/One-Learning-Community/phactorial/blob/main/.github/workflows/core.yml) [![core](https://github.com/One-Learning-Community/phactorial/actions/workflows/core.yml/badge.svg?branch=main)](https://github.com/One-Learning-Community/phactorial/actions/workflows/core.yml)
 
 Math typesetting in plain PHP. It reads TeX or MathML and writes SVG, PNG, MathML, TeX, Word equations (OMML) or plain
 text. It needs PHP 8.4. No Node, no browser, no fonts on the server.
